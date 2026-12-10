@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Web Clipper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Web Clipper</h1>
+    <button id="save-tab" type="button" class="primary">Сохранить текущую вкладку</button>
+  </header>
+
+  <p id="message" role="status" hidden></p>
+
+  <div class="controls">
+    <input id="search" type="search" placeholder="Поиск по тексту, заголовку, URL">
+    <select id="filter">
+      <option value="all">Все</option>
+      <option value="unread">Непрочитанные</option>
+      <option value="quote">Только цитаты</option>
+    </select>
+  </div>
+
+  <ul id="list"></ul>
+  <p id="empty" hidden></p>
+
+  <footer>
+    <button id="clear-read" type="button">Очистить прочитанные</button>
+    <button id="export" type="button">Экспорт JSON</button>
+    <a id="options" href="#">Настройки</a>
+  </footer>
+
+  <template id="clip-template">
+    <li class="clip">
+      <div class="meta">
+        <span class="type"></span>
+        <span class="host"></span>
+        <time></time>
+      </div>
+      <p class="quote"></p>
+      <a class="link" href="#" data-action="open"></a>
+      <div class="actions">
+        <button type="button" data-action="toggle"></button>
+        <button type="button" data-action="copy">Копировать</button>
+        <button type="button" data-action="remove" class="danger">Удалить</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
